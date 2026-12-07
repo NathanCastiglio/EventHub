@@ -1,89 +1,206 @@
-# EventHub
+# 🎟️ EventHub
 
-Aplicação web Full Stack para **criação e gerenciamento de eventos e inscrições**. Organizadores (atléticas, centros acadêmicos, comunidades) publicam eventos com controle de vagas, e participantes se inscrevem pela plataforma, em vez de depender de planilhas e grupos de WhatsApp.
+**Uma plataforma web Full Stack para criação, gerenciamento e participação em eventos.**
 
-- **Frontend publicado:** _(link da Vercel)_
-- **API publicada:** _(link do Render)_
+O EventHub permite que organizadores publiquem eventos, gerenciem vagas e acompanhem inscrições, enquanto participantes podem explorar eventos disponíveis e realizar suas inscrições de forma simples e intuitiva.
 
-## Integrantes
+🌐 **Aplicação online:** [Acessar EventHub](https://event-hub-ecru-eight.vercel.app/)
 
-- Nome 1
-- Nome 2
+---
 
-## Funcionalidades
+## 📌 Sobre o projeto
 
-- Cadastro e login de usuários (JWT + senha com hash bcrypt)
-- CRUD de eventos (apenas o organizador edita e exclui o próprio evento)
-- Listagem pública com busca por título/cidade e filtro por categoria
-- Inscrição e cancelamento, com bloqueio automático quando o evento lota
-- Página "Meus eventos" (criados por mim e minhas inscrições)
-- Lista de inscritos visível para o organizador
-- **Integração com APIs externas:**
-  - **ViaCEP:** preenche endereço, cidade e UF ao digitar o CEP no formulário
-  - **Open-Meteo:** exibe a previsão do tempo para a data e cidade do evento
+O EventHub foi desenvolvido como projeto acadêmico de desenvolvimento Full Stack, com o objetivo de oferecer uma solução para facilitar a organização e a participação em eventos.
 
-## Tecnologias
+A aplicação conta com frontend em React, backend com API REST, banco de dados PostgreSQL, autenticação de usuários e integração com serviços externos.
 
-| Camada | Tecnologia |
+## ✨ Funcionalidades
+
+- Cadastro de usuários e autenticação com JWT.
+- Login com senhas protegidas por hash bcrypt.
+- Criação, consulta, edição e exclusão de eventos.
+- Listagem de eventos com busca por título e cidade.
+- Filtros por categoria.
+- Inscrição e cancelamento de inscrições.
+- Controle automático de vagas disponíveis.
+- Página para visualizar eventos criados e inscrições realizadas.
+- Lista de participantes de cada evento para o organizador.
+- Consulta automática de endereço por CEP.
+- Exibição de informações meteorológicas relacionadas aos eventos.
+
+## 🛠️ Tecnologias utilizadas
+
+| Camada | Tecnologias |
 |---|---|
-| Frontend | React 18, Vite, React Router, Axios |
-| Backend | Node.js, Express, `pg`, jsonwebtoken, bcryptjs |
-| Banco de dados | PostgreSQL (Neon) |
-| Deploy | Vercel (front), Render (back), Neon (banco) |
+| Frontend | React, Vite, React Router e Axios |
+| Backend | Node.js e Express |
+| Banco de dados | PostgreSQL |
+| Hospedagem do banco | Neon |
+| Autenticação | JWT e bcryptjs |
+| APIs externas | ViaCEP e Open-Meteo |
+| Deploy frontend | Vercel |
+| Deploy backend | Render |
 
-## Estrutura
+## 🗂️ Estrutura do projeto
 
+```text
+EventHub/
+│
+├── backend/
+│   ├── src/
+│   │   ├── routes/
+│   │   ├── auth.js
+│   │   ├── db.js
+│   │   ├── index.js
+│   │   └── migrate.js
+│   ├── package.json
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   └── styles.css
+│   ├── package.json
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
 ```
-eventhub/
-├── backend/    API REST (Express)
-└── frontend/   Interface (React + Vite)
-```
 
-## Endpoints da API
+## 🔌 Integrações externas
 
-| Método | Rota | Acesso |
+**ViaCEP**
+
+Utilizada para consultar informações de endereço a partir do CEP informado no cadastro de eventos, facilitando o preenchimento dos campos de localização.
+
+**Open-Meteo**
+
+Utilizada para consultar informações meteorológicas e apresentar dados relacionados ao clima dos eventos.
+
+## 🔐 Autenticação e segurança
+
+A aplicação utiliza autenticação baseada em JSON Web Token (JWT).
+
+- Senhas armazenadas com hash utilizando bcryptjs.
+- Rotas protegidas por autenticação.
+- Controle de permissões para edição e exclusão de eventos.
+- Variáveis de ambiente para armazenar configurações e credenciais.
+
+## 📡 API REST
+
+Principais endpoints disponíveis:
+
+| Método | Endpoint | Descrição |
 |---|---|---|
-| POST | `/auth/register` | público |
-| POST | `/auth/login` | público |
-| GET | `/events?q=&categoria=` | público |
-| GET | `/events/:id` | público |
-| POST | `/events` | autenticado |
-| PUT | `/events/:id` | dono |
-| DELETE | `/events/:id` | dono |
-| GET | `/events/:id/registrations` | dono |
-| POST | `/events/:id/register` | autenticado |
-| DELETE | `/events/:id/register` | autenticado |
-| GET | `/me/events` | autenticado |
+| POST | `/auth/register` | Cadastro de usuário |
+| POST | `/auth/login` | Login |
+| GET | `/events` | Listagem de eventos |
+| GET | `/events/:id` | Detalhes de um evento |
+| POST | `/events` | Criação de evento |
+| PUT | `/events/:id` | Edição de evento |
+| DELETE | `/events/:id` | Exclusão de evento |
+| GET | `/events/:id/registrations` | Listagem de inscritos |
+| POST | `/events/:id/register` | Inscrição em evento |
+| DELETE | `/events/:id/register` | Cancelamento de inscrição |
+| GET | `/me/events` | Eventos do usuário |
 
-Rotas autenticadas exigem o header `Authorization: Bearer <token>`.
+As rotas protegidas exigem autenticação por meio do cabeçalho:
 
-## Como executar localmente
+```http
+Authorization: Bearer TOKEN
+```
 
-Pré-requisitos: Node.js 18+ e um banco PostgreSQL (local ou um projeto gratuito no [Neon](https://neon.tech)).
+## 💻 Como executar localmente
 
-### 1. Backend
+### Pré-requisitos
+
+- Node.js 18 ou superior.
+- npm.
+- Banco de dados PostgreSQL.
+
+### 1. Clonar o repositório
+
+```bash
+git clone https://github.com/NathanCastiglio/EventHub.git
+cd EventHub
+```
+
+### 2. Configurar o backend
 
 ```bash
 cd backend
 npm install
-cp .env.example .env     # preencha DATABASE_URL e JWT_SECRET
-npm run migrate          # cria as tabelas
-npm run dev              # http://localhost:3000
 ```
 
-### 2. Frontend
+Crie um arquivo `.env` baseado no `.env.example` e configure as variáveis:
+
+```env
+DATABASE_URL=sua_string_de_conexao_postgresql
+JWT_SECRET=seu_segredo_jwt
+CORS_ORIGIN=http://localhost:5173
+PORT=3000
+```
+
+Execute as migrações:
+
+```bash
+npm run migrate
+```
+
+Inicie o servidor:
+
+```bash
+npm run dev
+```
+
+O backend estará disponível em:
+
+`http://localhost:3000`
+
+### 3. Configurar o frontend
+
+Em outro terminal:
 
 ```bash
 cd frontend
 npm install
-cp .env.example .env     # VITE_API_URL=http://localhost:3000
-npm run dev              # http://localhost:5173
 ```
 
-## Deploy
+Configure o arquivo `.env`:
 
-1. **Banco (Neon):** crie um projeto e copie a connection string. Rode `npm run migrate` localmente apontando `DATABASE_URL` para ela.
-2. **Backend (Render):** novo *Web Service* apontando para o repositório, *Root Directory* `backend`, build `npm install`, start `npm start`. Variáveis de ambiente: `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production` e `CORS_ORIGIN` (URL do frontend na Vercel).
-3. **Frontend (Vercel):** importe o repositório, *Root Directory* `frontend`, e defina `VITE_API_URL` com a URL do backend no Render.
+```env
+VITE_API_URL=http://localhost:3000
+```
 
-> O plano gratuito do Render hiberna após alguns minutos sem uso; a primeira requisição pode levar até 1 minuto.
+Inicie a aplicação:
+
+```bash
+npm run dev
+```
+
+O frontend estará disponível em:
+
+`http://localhost:5173`
+
+## ☁️ Deploy
+
+O projeto está publicado utilizando serviços de hospedagem:
+
+- **Frontend:** Vercel.
+- **Backend:** Render.
+- **Banco de dados:** Neon PostgreSQL.
+
+A aplicação pode ser acessada pelo endereço:
+
+https://event-hub-ecru-eight.vercel.app/
+
+## 🎓 Objetivo acadêmico
+
+Este projeto foi desenvolvido com o propósito de aplicar conhecimentos de desenvolvimento Full Stack, incluindo construção de interfaces web, criação de APIs REST, operações CRUD, integração com banco de dados, autenticação, consumo de APIs externas e publicação de aplicações na internet.
+
+---
+
+**Desenvolvido como projeto acadêmico de Análise e Desenvolvimento de Sistemas.**
