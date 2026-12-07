@@ -203,4 +203,17 @@ Este projeto foi desenvolvido com o propósito de aplicar conhecimentos de desen
 
 ---
 
-**Desenvolvido como projeto acadêmico de Análise e Desenvolvimento de Sistemas.**
+## 👨‍💻 Desenvolvedores
+
+Projeto desenvolvido por:
+
+- **Nathan Castiglio**
+- **Artur Raguse**
+
+Curso: Análise e Desenvolvimento de Sistemas.
+
+Projeto acadêmico desenvolvido com o objetivo de aplicar conhecimentos de desenvolvimento Full Stack.
+
+---
+
+⭐ **EventHub — Conectando pessoas e eventos!**
