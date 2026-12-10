@@ -1,5 +1,5 @@
 # 🎟️ EventHub
-
+ 
 **Uma plataforma web Full Stack para criação, gerenciamento e participação em eventos.**
 
 O EventHub permite que organizadores publiquem eventos, gerenciem vagas e acompanhem inscrições, enquanto participantes podem explorar eventos disponíveis e realizar suas inscrições de forma simples e intuitiva.
